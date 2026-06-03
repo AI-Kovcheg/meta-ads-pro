@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>meta-ads-pro — методологія</title>
+<style>
+  :root{
+    --bg:#0b1220; --card:#141f33; --card2:#1c2942; --line:#2b3a55;
+    --txt:#e8eef7; --muted:#9fb0c7; --accent:#fde047; --accent2:#38bdf8;
+    --green:#34d399; --red:#fb7185; --amber:#fbbf24; --violet:#a78bfa;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#16233c,#0b1220);color:var(--txt);
+       font:16px/1.65 -apple-system,Segoe UI,Roboto,Inter,sans-serif}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px 100px}
+  a{color:var(--accent2);text-decoration:none}
+  h1{font-size:44px;line-height:1.08;margin:0 0 14px;letter-spacing:-.6px}
+  h2{font-size:27px;margin:0 0 6px}
+  h3{font-size:18px;margin:0 0 6px}
+  .nav{position:sticky;top:0;z-index:9;background:rgba(11,18,32,.86);backdrop-filter:blur(10px);
+       border-bottom:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap;padding:12px 22px;margin-bottom:6px;font-size:14px}
+  .nav a{color:var(--muted)} .nav a:hover{color:var(--accent)}
+  .hero{padding:70px 0 10px;text-align:center}
+  .badge{display:inline-block;background:rgba(253,224,71,.12);border:1px solid var(--accent);color:var(--accent);
+         border-radius:999px;padding:6px 16px;font-size:13px;font-weight:700;margin-bottom:20px;letter-spacing:.02em}
+  .lede{color:var(--muted);font-size:20px;max-width:780px;margin:0 auto}
+  section{margin:30px 0}
+  .sec-h{display:flex;align-items:center;gap:12px;margin:48px 0 16px}
+  .sec-h .ic{font-size:26px} .sec-h .ln{flex:1;height:1px;background:var(--line)}
+  .grid{display:grid;gap:14px}
+  .stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:30px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+  .stat .n{font-size:34px;font-weight:850;color:var(--accent)}
+  .stat .n.b{color:var(--accent2)}.stat .n.g{color:var(--green)}.stat .n.v{color:var(--violet)}
+  .stat .l{color:var(--muted);font-size:13px;margin-top:5px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:760px){.two,.three{grid-template-columns:1fr}}
+  .layer{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .layer:last-child{border-bottom:0}
+  .layer .tag{flex:0 0 130px;font-weight:700;color:var(--accent2)}
+  .bar{display:flex;align-items:center;gap:12px;margin:7px 0;font-size:14px}
+  .bar .nm{flex:0 0 230px} .bar .track{flex:1;background:#0b1220;border:1px solid var(--line);border-radius:8px;height:24px;overflow:hidden}
+  .bar .fill{height:100%;background:linear-gradient(90deg,#38bdf8,#a78bfa)}
+  .bar .v{flex:0 0 120px;color:var(--muted);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:var(--card2);color:var(--muted);font-weight:600}
+  .old{color:#fda4af}.new{color:#86efac}
+  ul{margin:8px 0;padding-left:22px}li{margin:6px 0}
+  .cap{border-left:3px solid var(--accent2)}
+  .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--accent2);color:var(--accent2);background:rgba(56,189,248,.1);margin:3px 4px 0 0}
+  .snippet{background:#0a1322;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cbd5e1;overflow-x:auto;white-space:pre-wrap}
+  .snippet .k{color:var(--accent)} .snippet .s{color:var(--accent2)} .snippet .g{color:var(--green)} .snippet .r{color:var(--red)} .snippet .m{color:var(--muted)}
+  .tl{list-style:none;margin:0;padding:0}
+  .tl li{position:relative;padding:0 0 18px 32px;border-left:2px solid var(--line)}
+  .tl li:last-child{border-left-color:transparent}
+  .tl li::before{content:"";position:absolute;left:-9px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(253,224,71,.13)}
+  .tl b{color:var(--accent)}
+  .muted{color:var(--muted)} .accent{color:var(--accent)}
+  .foot{color:var(--muted);font-size:13px;text-align:center;margin-top:48px;border-top:1px solid var(--line);padding-top:20px}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <strong style="color:var(--accent)">meta-ads-pro</strong>
+  <a href="#what">Що це</a><a href="#volume">Об'єм знань</a><a href="#structure">Структура</a><a href="#can">Що вміє</a><a href="#why">Чому сильніше</a><a href="#how">Як побудували</a>
+</nav>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="badge">МЕТОДОЛОГІЯ · Meta Ads · post-Andromeda 2026</div>
+    <h1>Методологія таргетингу в Meta,<br>дистильована з 3 років практики</h1>
+    <p class="lede">Це не «набір порад». Це <b>систематизована, датована й перевірена база знань</b> по рекламі у Facebook та Instagram — зібрана з <b>216 відео</b> провідного світового практика й перетворена на робочий інструмент, що аналізує кабінет і діє <b>без вигадок</b>.</p>
+  </div>
+
+  <div class="grid stats">
+    <div class="stat"><div class="n">216</div><div class="l">відео-джерел (2023–2026)</div></div>
+    <div class="stat"><div class="n b">69.7</div><div class="l">годин практики</div></div>
+    <div class="stat"><div class="n g">168K</div><div class="l">слів у базі знань</div></div>
+    <div class="stat"><div class="n v">55</div><div class="l">структурованих документів</div></div>
+  </div>
+
+  <!-- ЩО ЦЕ -->
+  <div class="sec-h" id="what"><span class="ic">🧠</span><h2>Що це таке</h2><span class="ln"></span></div>
+  <div class="card">
+    <p style="margin-top:0">Це <b>методологічний двигун</b> — багаторівнева база знань про таргетинг у Meta, де кожне твердження прив'язане до конкретного джерела й дати, а суперечності між «старим» і «новим» зняті на користь актуального. Зібрана у три шари:</p>
+    <div class="layer"><div class="tag">📚 Знання</div><div><b>13 категорій / 47 файлів.</b> «Що і чому робити»: філософія доставки Andromeda, структура кабінету, таргетинг, бюджети й масштабування, оптимізація, креативи, копірайт, лендинги, ретаргетинг, метрики, troubleshooting, тестування.</div></div>
+    <div class="layer"><div class="tag">🛠️ Playbooks</div><div><b>6 процедур «аналіз → звіт».</b> Покрокові SOP: як зібрати дані, що порахувати, як сформувати дієвий звіт із конкретними діями (не «покращіть креативи», а «паузити оголошення X, дублювати концепт Y»).</div></div>
+    <div class="layer"><div class="tag">🛡️ Guardrails</div><div><b>2 контури безпеки.</b> Анти-галюцинаційні правила для роботи з живим кабінетом + точні визначення метрик. Розділяє «принцип методології» і «цифру твого акаунту», ніколи їх не змішує.</div></div>
+    <p class="muted" style="margin-bottom:0">Ключова ідея: <b>методологія еволюціонує</b>. Те, що працювало у 2023, частково зламала система <b>Andromeda</b> (грудень 2024). Тому кожен факт має тег ери — і свіже завжди перетирає застаріле, а вічні принципи консолідуються крізь усі роки.</p>
+  </div>
+
+  <!-- ОБ'ЄМ -->
+  <div class="sec-h" id="volume"><span class="ic">📦</span><h2>Об'єм знань</h2><span class="ln"></span></div>
+  <div class="card">
+    <p style="margin-top:0">З <b>216 відео (≈70 годин, 955 000 слів транскриптів)</b> дистильовано <b>168 000 слів</b> структурованих знань. Розподіл по категоріях (за обсягом):</p>
+    <div class="bar"><div class="nm">Креативи (hooks, відео, UGC, формати…)</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="v">14 · 51 925</div></div>
+    <div class="bar"><div class="nm">Таргетинг (broad, value rules, LAL…)</div><div class="track"><div class="fill" style="width:43%"></div></div><div class="v">6 · 22 254</div></div>
+    <div class="bar"><div class="nm">Філософія / Andromeda</div><div class="track"><div class="fill" style="width:36%"></div></div><div class="v">4 · 18 765</div></div>
+    <div class="bar"><div class="nm">Структура кабінету</div><div class="track"><div class="fill" style="width:30%"></div></div><div class="v">4 · 15 408</div></div>
+    <div class="bar"><div class="nm">Оптимізація / learning phase</div><div class="track"><div class="fill" style="width:20%"></div></div><div class="v">3 · 10 483</div></div>
+    <div class="bar"><div class="nm">Метрики / вимірювання</div><div class="track"><div class="fill" style="width:20%"></div></div><div class="v">4 · 10 402</div></div>
+    <div class="bar"><div class="nm">Бюджети й масштабування</div><div class="track"><div class="fill" style="width:20%"></div></div><div class="v">2 · 10 399</div></div>
+    <div class="bar"><div class="nm">Ретаргетинг</div><div class="track"><div class="fill" style="width:14%"></div></div><div class="v">2 · 7 423</div></div>
+    <div class="bar"><div class="nm">Тестування</div><div class="track"><div class="fill" style="width:13%"></div></div><div class="v">2 · 6 873</div></div>
+    <div class="bar"><div class="nm">Цілі · Troubleshooting · Лендинги · Копі</div><div class="track"><div class="fill" style="width:14%"></div></div><div class="v">5 · 14 104</div></div>
+  </div>
+  <div class="grid two">
+    <div class="card">
+      <h3>Єдиний формат кожного файлу</h3>
+      <ul style="margin-top:6px">
+        <li><b>TL;DR</b> — що робити прямо зараз;</li>
+        <li><b>Принципи [P]</b> — вічні (evergreen);</li>
+        <li><b>Тактики [T]</b> — поточні (датовані);</li>
+        <li><b>Числа / бенчмарки</b> — з джерелом;</li>
+        <li><b>«Як було раніше і що змінилось»</b> — блок конфлікту;</li>
+        <li><b>Anti-patterns</b> · <b>Застосування</b> · <b>Цитати</b>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Так виглядає знання всередині</h3>
+      <div class="snippet"><span class="m">## Як було раніше і що змінилось</span>
+<span class="r">❌ Раніше:</span> багато адсетів по інтересах,
+   cold/warm окремо ⟦superseded by 13s-G9Uj51A⟧
+<span class="g">✅ Зараз:</span> 1 кампанія + 1 адсет, cold+warm
+   разом, 20+ різнопланових креативів
+<span class="m">⟦id @дата⟧</span> <span class="s">— кожен факт має джерело</span></div>
+    </div>
+  </div>
+
+  <div class="sec-h" id="structure"><span class="ic">🗂️</span><h2>Структура скіла</h2><span class="ln"></span></div>
+  <div class="card">
+    <p style="margin-top:0" class="muted">Клікни на 📁 папку, щоб розгорнути. Це реальна структура — 47 файлів знань + 6 playbooks + 2 guardrails. Кожен файл показано з його темою.</p>
+    <div class="treebox"><details class="t-root" open><summary>📦 meta-ads-pro/ <span class="cnt">— весь скіл</span></summary><div class="kids">
+<div class="leaf">📄 SKILL.md<span class="d"> — meta-ads-pro — Meta-таргетолог світового рівня</span></div>
+<div class="leaf">📄 README.md<span class="d"> — meta-ads-pro</span></div>
+<details><summary>📁 knowledge/ <span class="cnt">47 файлів · 13 категорій</span></summary><div class="kids"><details><summary>📁 00-philosophy/ <span class="cnt">Філософія / Andromeda · 4</span></summary><div class="kids"><div class="leaf">📄 andromeda-era.md<span class="d"> — Andromeda Era — як працює доставка Meta зараз і що це означає дл…</span></div><div class="leaf">📄 big-picture-advice.md<span class="d"> — Big-picture поради по Meta Ads — мислення, що відрізняє переможц…</span></div><div class="leaf">📄 how-delivery-works.md<span class="d"> — Як працює доставка Meta зараз — delivery-механіка, AI-оптимізаці…</span></div><div class="leaf">📄 industry-news.md<span class="d"> — Industry news — як читати анонси/зміни Meta й діяти раніше за ри…</span></div></div></details><details><summary>📁 01-structure/ <span class="cnt">Структура кабінету · 4</span></summary><div class="kids"><div class="leaf">📄 asc-vs-manual.md<span class="d"> — ASC vs Manual — вибір типу кампанії та рівня бюджету (Advantage+…</span></div><div class="leaf">📄 business-account-setup.md<span class="d"> — Налаштування Meta Business Account (Business Portfolio) у 2026 —…</span></div><div class="leaf">📄 campaign-structure.md<span class="d"> — Структура кампанії post-Andromeda — рівні Advantage+, консолідац…</span></div><div class="leaf">📄 full-playbook.md<span class="d"> — Повний плейбук запуску Meta-реклами post-Andromeda — від нуля до…</span></div></div></details><details><summary>📁 02-objectives/ <span class="cnt">Цілі кампаній · 2</span></summary><div class="kids"><div class="leaf">📄 choosing-objective.md<span class="d"> — Вибір campaign objective у Meta Ads — який і коли</span></div><div class="leaf">📄 leads-vs-sales-vs-traffic.md<span class="d"> — Вибір objective: Leads vs Sales vs Traffic (+ Awareness) і conve…</span></div></div></details><details><summary>📁 03-targeting/ <span class="cnt">Таргетинг · 6</span></summary><div class="kids"><div class="leaf">📄 advantage-plus-audience.md<span class="d"> — Advantage+ Audience — таргетинг як «підказки», detailed targetin…</span></div><div class="leaf">📄 broad-vs-detailed.md<span class="d"> — Broad vs Detailed Targeting — навіщо ще таргетинг у post-Androme…</span></div><div class="leaf">📄 exclusions-overlap.md<span class="d"> — Exclusions &amp; Audience Overlap — detailed targeting exclusions (r…</span></div><div class="leaf">📄 geo-demographics.md<span class="d"> — Geo &amp; demographics targeting — як полагодити location targeting …</span></div><div class="leaf">📄 placements.md<span class="d"> — Placements у Meta Ads — стратегія вибору під objective + Threads…</span></div><div class="leaf">📄 value-rules.md<span class="d"> — Value Rules та важелі контролю над оптимізацією Meta (value-side)</span></div></div></details><details><summary>📁 04-budget-scaling/ <span class="cnt">Бюджети й масштабування · 2</span></summary><div class="kids"><div class="leaf">📄 big-spend-scaling.md<span class="d"> — Масштабування Meta-бюджетів post-Andromeda (механіка scaling + в…</span></div><div class="leaf">📄 small-budget.md<span class="d"> — Small Budget — як вигравати у Meta Ads з малим бюджетом (2026)</span></div></div></details><details><summary>📁 05-optimization/ <span class="cnt">Оптимізація / learning · 3</span></summary><div class="kids"><div class="leaf">📄 bid-strategies.md<span class="d"> — Bid- та budget-allocation-стратегії Meta (Advantage Campaign Bud…</span></div><div class="leaf">📄 learning-phase.md<span class="d"> — Learning Phase / Learning Limited — що це і як виходити (post-An…</span></div><div class="leaf">📄 optimization-events.md<span class="d"> — Optimization &amp; delivery-контроль: frequency control (target vs c…</span></div></div></details><details><summary>📁 06-creatives/ <span class="cnt">Креативи · 14</span></summary><div class="kids"><div class="leaf">📄 ad-examples-reactions.md<span class="d"> — Реакції на реальні оголошення — патерн-бібліотека «що конвертить…</span></div><div class="leaf">📄 case-studies-revenue.md<span class="d"> — Кейси revenue-зростання через зміну оферу (boiler-кейс £6/тижден…</span></div><div class="leaf">📄 copy-this-ad.md<span class="d"> — Copy This Ad — модельні оголошення з власних даних (hook×body Fr…</span></div><div class="leaf">📄 creative-enhancements.md<span class="d"> — Creative Enhancements + AI-шар Meta над оголошеннями (Advantage+…</span></div><div class="leaf">📄 creative-strategy-volume.md<span class="d"> — Креативна стратегія обсягу — proof-led оголошення + масштабне ви…</span></div><div class="leaf">📄 ecommerce-growth.md<span class="d"> — E-commerce growth на Meta Ads — повний плейбук швидкого зростанн…</span></div><div class="leaf">📄 formats.md<span class="d"> — Формати оголошень Meta — який обирати (image / video / carousel …</span></div><div class="leaf">📄 hooks.md<span class="d"> — Хуки Meta-оголошень — перші 3 секунди відео + меседж-хук у копії…</span></div><div class="leaf">📄 instagram-ads.md<span class="d"> — Instagram-ads з нуля — повний beginner-walkthrough кампанії (IG-…</span></div><div class="leaf">📄 local-business.md<span class="d"> — Реклама локального бізнесу в Meta — таргетинг, офери, креатив, м…</span></div><div class="leaf">📄 niches.md<span class="d"> — Найкращі ніші для Meta Ads — економіка customer LTV (хто легко к…</span></div><div class="leaf">📄 ugc-ai.md<span class="d"> — UGC та AI у креативі — AI-ідеація ad-ідей (Poppy) + інфлюенсери …</span></div><div class="leaf">📄 video-ads.md<span class="d"> — Video ads через AI — UGC-style ролики (Arcads) без зйомки й монт…</span></div><div class="leaf">📄 why-ads-fail.md<span class="d"> — Чому реклама провалюється — від креативної стратегії (ICP/angles…</span></div></div></details><details><summary>📁 07-copywriting/ <span class="cnt">Копірайтинг · 1</span></summary><div class="kids"><div class="leaf">📄 ad-angles.md<span class="d"> — Ad Angles — кути/меседжі оголошень: awareness ladder, funnel-sta…</span></div></div></details><details><summary>📁 08-landing-cvr/ <span class="cnt">Лендинги / CVR · 1</span></summary><div class="kids"><div class="leaf">📄 landing-best-practices.md<span class="d"> — Landing/CVR-поверхня лід-кампаній: instant forms (lead forms) — …</span></div></div></details><details><summary>📁 09-retargeting/ <span class="cnt">Ретаргетинг · 2</span></summary><div class="kids"><div class="leaf">📄 omnipresent-content.md<span class="d"> — Omnipresent Content — стратегія «бути скрізь» для high-ticket / …</span></div><div class="leaf">📄 retargeting-post-andromeda.md<span class="d"> — Ретаргетинг post-Andromeda — чому Meta ретаргетить сама і навіщо…</span></div></div></details><details><summary>📁 10-measurement/ <span class="cnt">Метрики / вимірювання · 4</span></summary><div class="kids"><div class="leaf">📄 capi-event-match.md<span class="d"> — Conversions API + Pixel + event match quality — як налаштувати т…</span></div><div class="leaf">📄 diagnostics.md<span class="d"> — Діагностика Facebook-кампаній — як аналізувати дані правильно (p…</span></div><div class="leaf">📄 significance-thresholds.md<span class="d"> — Пороги статистичної значущості — коли можна судити про результат</span></div><div class="leaf">📄 spying-competitors.md<span class="d"> — Шпигунство за конкурентами через Meta Ads Library (+ новий sort …</span></div></div></details><details><summary>📁 11-troubleshooting/ <span class="cnt">Troubleshooting · 1</span></summary><div class="kids"><div class="leaf">📄 account-health-bans.md<span class="d"> — Здоровʼя акаунта та бани: чому Meta вимикає ad accounts і як їх …</span></div></div></details><details><summary>📁 12-testing/ <span class="cnt">Тестування · 2</span></summary><div class="kids"><div class="leaf">📄 classic-ab.md<span class="d"> — Класичне A/B-тестування в Meta Ads — що від нього лишилось post-…</span></div><div class="leaf">📄 post-andromeda-testing.md<span class="d"> — Тестування креативів post-Andromeda (що тестувати, у якому поряд…</span></div></div></details><div class="leaf">📄 glossary.md<span class="d"> — Глосарій Meta Ads — терміни і де про них детально</span></div></div></details>
+<details><summary>📁 playbooks/ <span class="cnt">аналіз → звіт · 6</span></summary><div class="kids"><div class="leaf">📄 analyze-creative.md<span class="d"> — Аудит статичного креативу (image ad) — Risk Score + чек-ліст + ф…</span></div><div class="leaf">📄 analyze-landing.md<span class="d"> — Аудит лендингу/сайту під трафік — бальна оцінка + дієві фікси</span></div><div class="leaf">📄 analyze-settings.md<span class="d"> — Аудит НАЛАШТУВАНЬ кампанії/адсета vs актуальний best-practice (p…</span></div><div class="leaf">📄 analyze-video-ad.md<span class="d"> — Аудит відео-оголошення (video ad) — Risk Score + чек-ліст hook/h…</span></div><div class="leaf">📄 audit-account.md<span class="d"> — Повний аудит рекламного кабінету Meta → дієвий звіт (post-Androm…</span></div><div class="leaf">📄 report-template.md<span class="d"> — Універсальний ФОРМАТ звіту для всіх аналітичних playbooks meta-a…</span></div></div></details>
+<details><summary>📁 guardrails/ <span class="cnt">безпека + метрики · 2</span></summary><div class="kids"><div class="leaf">📄 ad-account-safety.md<span class="d"> — Ad-Account Safety + Анти-галюцинації — операційний контракт робо…</span></div><div class="leaf">📄 metric-definitions.md<span class="d"> — Точні визначення метрик Meta + інтерпретація (guardrail)</span></div></div></details>
+<details><summary>📁 sources/ <span class="cnt">провенанс джерел · 1</span></summary><div class="kids"><div class="leaf">📄 INDEX.md<span class="d"> — meta-ads-pro — Source Index (provenance)</span></div></div></details>
+</div></details></div>
+  </div>
+<style>
+.treebox{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.treebox details{margin:2px 0}
+.treebox summary{cursor:pointer;padding:3px 7px;border-radius:7px;color:var(--accent);list-style:none;user-select:none}
+.treebox summary::-webkit-details-marker{display:none}
+.treebox summary::before{content:"▸";color:var(--muted);display:inline-block;width:14px}
+.treebox details[open]>summary::before{content:"▾"}
+.treebox summary:hover{background:var(--card2)}
+.treebox .kids{margin-left:16px;border-left:1px solid var(--line);padding-left:12px}
+.treebox .leaf{padding:3px 7px;color:var(--accent2)}
+.treebox .leaf .d,.treebox .cnt{color:var(--muted);font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-size:12px}
+.treebox .t-root>summary{color:var(--accent);font-weight:700;font-size:15px}
+</style>
+
+  <!-- ЩО ВМІЄ -->
+  <div class="sec-h" id="can"><span class="ic">⚡</span><h2>Що скіл уміє робити</h2><span class="ln"></span></div>
+  <p class="muted" style="margin-top:0">Він не просто «відповідає». Він <b>аналізує реальні об'єкти й видає дієвий звіт</b> — кожна рекомендація прив'язана до конкретного оголошення/адсета/кампанії, кожна цифра — до періоду й джерела.</p>
+  <div class="grid two">
+    <div class="card cap"><h3>📊 Повний аудит кабінету</h3><span class="muted">Тягне метрики за 5 періодів × 4 рівні + розбивки, рахує Health Score кожного адсета, знаходить «ad-eaters» і концентрацію бюджету, перевіряє learning phase, аудиторні сегменти, scaling ceiling. Звіт відповідає на 4 питання: <b>що працює · що ні · чому погіршення · план масштабу</b> — з кардинальними (top-3) та інкрементальними діями.</span></div>
+    <div class="card cap"><h3>⚙️ Аудит налаштувань</h3><span class="muted">Звіряє objective, optimization event, бюджет vs learning, структуру (консолідація?), broad / Advantage+ / value rules, placements, overlap, bid-стратегію, частоту змін — з актуальним best-practice. Кожен пункт: <b>поточне → рекомендація → джерело</b>.</span></div>
+    <div class="card cap"><h3>🖼️ Аналіз креативу</h3><span class="muted">Чи є <b>один чіткий angle</b>? Чи чіпляє в перші секунди? Текст-overlay, відповідність ICP, правильні enhancements, формат під кроп → <b>Risk Score</b> + конкретні фікси.</span></div>
+    <div class="card cap"><h3>🎬 Аналіз відео-оголошення</h3><span class="muted">Hook 0–3 сек (вирішальний), hold/thruplay, субтитри (дивляться без звуку), pacing, формат → метрики оцінки + <b>план тесту хуків</b> через Creative Testing tool.</span></div>
+    <div class="card cap"><h3>🌐 Аналіз лендингу</h3><span class="muted">Continuity hook→сторінка, швидкість, ясність офера, CTA, форма, mobile. <b>Декомпозиція CPL</b> (де саме втрата — у кліку чи в конверсії після кліку).</span></div>
+    <div class="card cap"><h3>🚀 Безпечна оптимізація</h3><span class="muted">Показує план зміни <b>old→new</b> + обґрунтування даними + очікуваний ефект + ризик → <b>чекає підтвердження</b> → виконує → логує. Нічого не змінює потайки.</span></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Експерт у темах:</h3>
+    <span class="pill">структура кабінету</span><span class="pill">broad / Advantage+ / value rules</span><span class="pill">бюджети й масштабування</span><span class="pill">learning phase</span><span class="pill">креативи: angle / hook / формати</span><span class="pill">creative enhancements</span><span class="pill">ретаргетинг (hybrid)</span><span class="pill">тестування post-Andromeda</span><span class="pill">метрики й діагностика</span><span class="pill">атрибуція / CAPI</span><span class="pill">troubleshooting / бани</span><span class="pill">лендинги / CVR</span>
+  </div>
+
+  <!-- ЧОМУ СИЛЬНІШЕ -->
+  <div class="sec-h" id="why"><span class="ic">🎯</span><h2>Чому це сильніше за звичайні поради</h2><span class="ln"></span></div>
+  <div class="grid two">
+    <div class="card"><h3>🗓️ Актуальність, а не «вічні істини»</h3><span class="muted">Більшість порад в інтернеті — pre-Andromeda і вже шкодять. Тут кожна тактика датована, а застаріле явно позначене «superseded».</span></div>
+    <div class="card"><h3>📎 Провенанс на кожен факт</h3><span class="muted">Жодного «десь чув». Кожне твердження несе <code>⟦video_id @дата⟧</code> — можна перевірити першоджерело.</span></div>
+    <div class="card"><h3>🧪 Поріг значущості</h3><span class="muted">Не робить висновок на 200 показах. Знає, коли даних досить, а коли треба чекати — і каже про це прямо.</span></div>
+    <div class="card"><h3>🚫 Не вигадує цифр</h3><span class="muted">Розділяє «принцип методології» і «дані твого акаунту». Нема даних — каже «недостатньо даних», а не фантазує бенчмарк.</span></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Конкретно: що тут знають <span class="new">по-новому</span> там, де більшість радить <span class="old">по-старому</span></h3>
+    <table>
+      <tr><th>Тема</th><th class="old">❌ Звичайна (застаріла) порада</th><th class="new">✅ Актуально (post-Andromeda)</th></tr>
+      <tr><td>Структура</td><td class="old">багато адсетів по інтересах; cold і warm — окремі кампанії</td><td class="new">1 кампанія + 1 адсет; cold+warm разом; ділити лише за локацією/продуктом</td></tr>
+      <tr><td>Креативів в адсеті</td><td class="old">не більше 5–6</td><td class="new">20+ різнопланових, кожне — окремий angle</td></tr>
+      <tr><td>Тестування</td><td class="old">кілька схожих оголошень в адсеті, 1 змінна, 7 днів</td><td class="new">Creative Testing tool; тестуй великі важелі (offer → angle → hook), не колір кнопки</td></tr>
+      <tr><td>Масштабування</td><td class="old">дублювати адсети; +20–30% кожні 2–3 дні</td><td class="new">масштабувати наявну кампанію; спадний %; кроки ≥5 днів; вчити scaling ceiling</td></tr>
+      <tr><td>Ретаргетинг</td><td class="old">окрема warm-кампанія на ретаргет</td><td class="new">hybrid-адсет — Meta й так ллє ~40% на warm; окрема лише шкодить</td></tr>
+      <tr><td>Learning Limited</td><td class="old">«просто збільш бюджет / розшир аудиторію»</td><td class="new">консолідація + кращий офер/креатив; «лий більше» — не завжди фікс</td></tr>
+      <tr><td>Таргетинг</td><td class="old">вузькі інтереси та lookalike</td><td class="new">broad + value rules (донести Meta бізнес-логіку цінності)</td></tr>
+    </table>
+    <p class="muted" style="margin-bottom:0">…і ще десятки таких зрушень — з атрибуції, creative enhancements, WhatsApp-каналу, поведінки користувачів (Gen Z купує не клікаючи), AI-ери Meta тощо.</p>
+  </div>
+
+  <!-- ЯК ПОБУДУВАЛИ -->
+  <div class="sec-h" id="how"><span class="ic">🏗️</span><h2>Як ми це побудували</h2><span class="ln"></span></div>
+  <div class="card">
+    <ul class="tl">
+      <li><b>Мета-промпт + архітектура.</b> Спершу написали майстер-специфікацію (формат знань, правило «старе/нове», критерії якості) — і виконували строго з неї.</li>
+      <li><b>Збір джерел.</b> Витягли 216 відео з каналу практика й транскрибували — 955 000 слів, без втрат.</li>
+      <li><b>Пілот.</b> 10 свіжих відео → відпрацювали й затвердили формат knowledge-файлу.</li>
+      <li><b>Дистиляція «свіжого» (Tier A, 99 відео).</b> Конвеєр з ШІ-агентів: автоматична кластеризація по темах → агенти пишуть базу з цитатами й тегами ери.</li>
+      <li><b>Аналітика→звіт.</b> Окремо написали 6 playbook-ів і 2 контури безпеки.</li>
+      <li><b>Дистиляція «методології» (Tier B, 107 відео 2023–24).</b> Влили глибші вічні принципи — <b>без зниження актуальності</b> (старі тактики пішли в блок «як було»).</li>
+      <li><b>Контроль якості.</b> Перевірка цілісності: <b>0 битих посилань</b> між файлами, <b>0 регресій</b> актуальності, 97% відео цитуються.</li>
+      <li><b>Готово.</b> Єдина база знань, перехресно злінкована, з провенансом і анти-галюцинаційним контуром.</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    meta-ads-pro · методологія синтезована з публічних відео провідного практика Meta Ads (своїми словами + атрибуція) · 168K слів / 47 файлів знань · 2026
+  </div>
+
+</div>
+</body>
+</html>
