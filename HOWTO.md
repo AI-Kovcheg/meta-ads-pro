@@ -37,8 +37,7 @@ cp -R meta-ads-pro ~/.claude/skills/meta-ads-pro
 | `meta-ads-pro/knowledge/` | методологія — 13 категорій, 47 файлів (принципи/тактики/era/джерело) |
 | `meta-ads-pro/playbooks/` | аналіз→звіт: audit-account · analyze-creative/video/landing/settings · report-template |
 | `meta-ads-pro/guardrails/` | безпека + точні визначення метрик |
-| `meta-ads-pro/sources/INDEX.md` | усі 216 відео-джерел |
-| `methodology.html` | презентація методології (відкрий у браузері) |
+| `meta-ads-pro/sources/INDEX.md` | індекс джерел (методологія Ben Heath) |
 
 ## 6. Головне про методологію (щоб не здивувало)
 Це **post-Andromeda** підхід — частина «класичних» порад тут свідомо змінена:
