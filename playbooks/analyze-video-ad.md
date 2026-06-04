@@ -26,7 +26,7 @@ mcp_tools_readonly:
 >
 > **Два режими.** (А) **Pre-flight** — відео ще не запущене, даних немає → аудит лише по самому ролику/правилах (Risk Score без performance-блоку, video-метрик немає). (Б) **Live** — оголошення крутиться → той самий чек-ліст + performance-діагностика з video-метрик `get_insights` (hook rate / hold / thruplay / CPL), era-валідна, з порогами значущості.
 >
-> **Залізне правило.** KNOWLEDGE (принцип з `knowledge/`) ≠ DATA (цифра з MCP). Принцип каже «hook = перші 3 секунди, тестуй хуки»; чи СЛАБКИЙ хук у КОНКРЕТНОМУ відео — встановлюється з video-метрик (`video_p25_watched`, `video_thruplay`, CTR) і перегляду ролика, а не з голови. Кожна цифра у звіті — з джерела (ad_id / період / метрика).
+> **Залізне правило.** KNOWLEDGE (принцип з `knowledge/`) ≠ DATA (цифра з Marketing API). Принцип каже «hook = перші 3 секунди, тестуй хуки»; чи СЛАБКИЙ хук у КОНКРЕТНОМУ відео — встановлюється з video-метрик (`video_p25_watched`, `video_thruplay`, CTR) і перегляду ролика, а не з голови. Кожна цифра у звіті — з джерела (ad_id / період / метрика).
 
 ---
 
@@ -79,11 +79,11 @@ get_insights(object_id=ad_id, level="ad", time_range="last_30d",
 get_insights(object_id=ad_id, level="ad", time_range="last_30d", breakdowns="age")  # + окремо gender
 ```
 
-> ⚠️ **Назви полів — звірити з реальною відповіддю MCP.** Точний набір video-полів (`video_play_actions`, `video_thruplay_watched_actions`, `video_pXX_watched_actions`, `video_avg_time_watched_actions`) залежить від версії Marketing API і того, що повертає конкретний Meta Marketing API. Якщо інструмент не віддає якесь поле — не вигадувати число, а зафіксувати в data-gaps: «hold rate не порахований, бо немає `video_p50_watched_actions` у відповіді — потрібен інший fields-запит або UI-вигляд». Не плутати знання (як рахується hook rate) з даними (що реально повернулось).
+> ⚠️ **Назви полів — звірити з реальною відповіддю Marketing API.** Точний набір video-полів (`video_play_actions`, `video_thruplay_watched_actions`, `video_pXX_watched_actions`, `video_avg_time_watched_actions`) залежить від версії Marketing API і того, що повертає конкретний Meta Marketing API. Якщо інструмент не віддає якесь поле — не вигадувати число, а зафіксувати в data-gaps: «hold rate не порахований, бо немає `video_p50_watched_actions` у відповіді — потрібен інший fields-запит або UI-вигляд». Не плутати знання (як рахується hook rate) з даними (що реально повернулось).
 
 ### 1.3 Похідні video-метрики (формули — рахувати лише коли є поля)
 
-Усе нижче — це **визначення метрик** (KNOWLEDGE), які наповнюються тільки цифрами з MCP (DATA). Глосарій:
+Усе нижче — це **визначення метрик** (KNOWLEDGE), які наповнюються тільки цифрами з Marketing API (DATA). Глосарій:
 
 | Метрика | Формула | Що означає | Поріг «дивитись» |
 |---|---|---|---|
@@ -204,7 +204,7 @@ get_insights(object_id=ad_id, level="ad", time_range="last_30d", breakdowns="age
 | `text_improvements` (перестановка primary/headline) | ON | майже завжди лишати ON (Meta підбирає під людину+плейсмент) | рідкісні крайні випадки | 0 (лишати ON) |
 | `visual_touch_ups` / `image_uncrop` (кроп під плейсменти) | ON | майже завжди ON (гнучкість під формати) | — (керується критерієм 7 — safe-zone) | 0 (лишати ON, але див. крит.7) |
 
-> Для відео НЕ застосовні image-only `add_overlays` / `add_animation` / `enhanced_media_text` / AI image variations — не звітувати про них як про проблему відео. Якщо MCP показав їх у video-creative — це або image-частина asset_feed, або шум; зазначити, не штрафувати помилково. ⟦[[06-creatives/creative-enhancements]]⟧
+> Для відео НЕ застосовні image-only `add_overlays` / `add_animation` / `enhanced_media_text` / AI image variations — не звітувати про них як про проблему відео. Якщо Marketing API показав їх у video-creative — це або image-частина asset_feed, або шум; зазначити, не штрафувати помилково. ⟦[[06-creatives/creative-enhancements]]⟧
 
 ### Критерій 7 — Формат під кроп (safe-zone, важливе по центру) · вага до 10
 
@@ -351,7 +351,7 @@ Risk Score: {N}/100 · Клас: {🟢/🟡/🟠/🔴 LOW/MED/HIGH/CRIT}
  key metric = cost per lead/sale; ярус: angle валідований? якщо ні — спершу тест angles}
 
 ## Data-gaps
-{чого бракує: відеофайл/посилання? video_pXX поля у відповіді MCP?
+{чого бракує: відеофайл/посилання? video_pXX поля у відповіді Marketing API?
  breakdowns=publisher_platform? ICP-бриф? більше показів/конверсій до порогу значущості?}
 
 ## Self-check
@@ -374,7 +374,7 @@ Risk Score: {N}/100 · Клас: {🟢/🟡/🟠/🔴 LOW/MED/HIGH/CRIT}
 - [ ] **Hook ≠ hold розділено.** Діагноз указує, проблема в перших 3 с (hook rate) чи в тілі (обрив retention на p25→p50). Фікс відповідає діагнозу (тест хуків vs переробка тіла), а не «покращити відео» загалом. *(Хибно, якщо радимо переробити хук, тоді як retention-крива показує обрив на p75 — там проблема pacing, не хука.)*
 - [ ] **Поріг значущості дотримано.** Жоден performance-вердикт (особливо «паузити») не стоїть на <1000 показів / <3 конв. / <2 днів. Hook rate/hold не пораховані на <1000 показів. *(Хибно, якщо паузу рекомендовано на n=200 показів — тоді правильно: INSUFFICIENT_DATA.)*
 - [ ] **Відео ≠ таргетинг/оффер.** Поганий CPL не приписаний автоматично відео, якщо hook+hold нормальні й аудиторія/оффер/LP не зафіксовані. *(Хибно, якщо «відео погане» при нормальному hook rate і міксованому broad-адсеті без чистого тесту → потрібен спліт [[12-testing/post-andromeda-testing]].)*
-- [ ] **Метрики реальні, не припущені.** Video-поля (`video_pXX_watched`, `video_thruplay`, `video_play_actions`) узяті з фактичної відповіді MCP; яких немає — у data-gaps, а не «приблизно». «Sound-off rate» не вигаданий числом. *(Хибно, якщо наведено «hold 42%», а поле p100 у відповіді відсутнє.)*
+- [ ] **Метрики реальні, не припущені.** Video-поля (`video_pXX_watched`, `video_thruplay`, `video_play_actions`) узяті з фактичної відповіді Marketing API; яких немає — у data-gaps, а не «приблизно». «Sound-off rate» не вигаданий числом. *(Хибно, якщо наведено «hold 42%», а поле p100 у відповіді відсутнє.)*
 - [ ] **Enhancements звірені з фактом, не з дефолтом, і саме video-набір.** Стан ON/OFF — з `get_ad_creatives`; image-only опції (add_overlays/animation/AI-variations) не приписані відео як проблема. *(Хибно, якщо «animation шкодить відео» — це image-enhancement, для video не той набір.)*
 - [ ] **Тест хуків — через правильний інструмент і метрику.** План каже Creative Testing tool (не звичайні адсети для схожих варіацій) і key metric = cost per lead/sale (не post engagement). *(Хибно, якщо радимо «закинути 5 відео з різними хуками в один адсет» — Meta схлопне.)*
 - [ ] **Ярус дотримано.** Тест хуків запропоновано на вже валідованому angle/форматі; якщо angle не доведений — спершу тест angles. *(Хибно, якщо поліруємо хук для меседжу, що сам не пройшов angle-тест.)*

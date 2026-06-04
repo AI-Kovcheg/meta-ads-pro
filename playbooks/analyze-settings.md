@@ -25,7 +25,7 @@ mcp: meta-ads (read-only для цього playbook)
 >
 > **Чим відрізняється від [[playbooks/audit-account]].** Audit-account питає «що працює / що ні / чому просадка / план скейлу» (перформанс). Цей playbook питає «**чи правильно зібрано кампанію**»: objective, optimization event, бюджет vs learning phase, структура (консолідація vs фрагментація), broad / Advantage+ / value rules, placements, exclusions / auction overlap, bid strategy, частота змін (helicopter-parenting). Часто запускається **до** перформанс-аудиту: немає сенсу оптимізувати бюджети на неправильно зібраному адсеті.
 >
-> **Бар якості (META-PROMPT §10).** Кожен пункт = конкретний об'єкт (`campaign_id` / `adset_id` / `ad_id`) + поточне значення з MCP + поріг правила + конкретна дія. НЕ «структура застаріла», а «`campaign_id=A` (cold) і `campaign_id=B` (warm) б'ють той самий сегмент тим самим оффером → злити в один hybrid-адсет ⟦[[09-retargeting/retargeting-post-andromeda]]⟧».
+> **Бар якості (META-PROMPT §10).** Кожен пункт = конкретний об'єкт (`campaign_id` / `adset_id` / `ad_id`) + поточне значення з Marketing API + поріг правила + конкретна дія. НЕ «структура застаріла», а «`campaign_id=A` (cold) і `campaign_id=B` (warm) б'ють той самий сегмент тим самим оффером → злити в один hybrid-адсет ⟦[[09-retargeting/retargeting-post-andromeda]]⟧».
 >
 > **READ-ONLY.** Цей playbook лише читає конфіг і рекомендує. Будь-яка мутація (зміна objective/бюджету/таргетингу, пауза, консолідація) — окремий крок через `/ads-optimizer` чи `/campaign-manager` з підтвердженням користувача (META-PROMPT §9.3, safety_rules). Аудит **готує** дії, не виконує.
 
@@ -35,11 +35,11 @@ mcp: meta-ads (read-only для цього playbook)
 
 Тримати в голові ввесь час:
 
-1. **Read-before-claim.** Жодного твердження про налаштування акаунта, якого ти не прочитав із MCP **цієї сесії** (`get_campaigns`/`get_adsets`/`get_ads`/`get_ad_creatives`/`get_custom_audiences`). Не пам'ятати конфіг із минулих сесій як факт.
-2. **KNOWLEDGE ≠ DATA.** «Принцип з [[01-structure/campaign-structure]] каже консолідувати» (база знань) і «акаунт `act_XXX` має 5 cold-адсетів» (MCP) — **ніколи не змішувати**. Перше — посилання `[[...]]`, друге — маркер `⟦object_id · поле=значення⟧`.
+1. **Read-before-claim.** Жодного твердження про налаштування акаунта, якого ти не прочитав із Marketing API **цієї сесії** (`get_campaigns`/`get_adsets`/`get_ads`/`get_ad_creatives`/`get_custom_audiences`). Не пам'ятати конфіг із минулих сесій як факт.
+2. **KNOWLEDGE ≠ DATA.** «Принцип з [[01-structure/campaign-structure]] каже консолідувати» (база знань) і «акаунт `act_XXX` має 5 cold-адсетів» (Marketing API) — **ніколи не змішувати**. Перше — посилання `[[...]]`, друге — маркер `⟦object_id · поле=значення⟧`.
 3. **Налаштування читаються прямо, перформанс — за порогом значущості.** Сам факт конфігурації (objective=TRAFFIC, 1 ad у адсеті, окрема warm-кампанія) видно **детерміновано** з API — тут поріг значущості не потрібен. АЛЕ якщо рекомендація спирається на **метрику** (напр. «цей optimization event не набирає 50/тиждень», «ця демографія дешевша → value rule»), діє поріг **<1000 показів / <3 конверсій / <2 днів** → інакше «недостатньо даних».
 4. **Цитуй джерело кожної цифри/факту:** `⟦adset_id=120XXX · optimization_goal=LINK_CLICKS⟧`, `⟦adset_id=120XXX · results/week=12 · last_7d⟧`. Заборонено факт без маркера.
-5. **«Не знаю» дозволено.** Якщо MCP не віддає певне поле (напр. `learning_status`, `bid_strategy`, exclusions) — сказати прямо «це поле треба звірити в Ads Manager вручну», а не вигадувати значення.
+5. **«Не знаю» дозволено.** Якщо Marketing API не віддає певне поле (напр. `learning_status`, `bid_strategy`, exclusions) — сказати прямо «це поле треба звірити в Ads Manager вручну», а не вигадувати значення.
 6. **Freshness guard.** Кожна рекомендація має бути post-Andromeda. Якщо ловиш себе на pre-Andromeda пораді (дублювати адсети, розділити cold/warm, класичне A/B схожих оголошень, «один CTA на креатив») — це **anti-pattern**, звірити з [[00-philosophy/andromeda-era]] · [[01-structure/campaign-structure]] · [[12-testing/post-andromeda-testing]].
 7. **Дефолт post-Andromeda ≠ догма.** «1 кампанія + 1 адсет» — дефолт, але відхилення буває **свідомо правильним** (мульти-гео, різні продукти, omnipresent для high-ticket, retargeting-only під особливий оффер). Перш ніж ставити прапор «фрагментація», перевір, чи це не одне з валідних виключень ⟦[[01-structure/campaign-structure]]⟧.
 8. **Self-check обов'язковий.** Перед фінальним звітом — секція з ≥5 «це може бути хибним, якщо…».
@@ -79,7 +79,7 @@ mcp: meta-ads (read-only для цього playbook)
 
 ### 1.3 Прочитати історію змін (для аудиту частоти правок — helicopter-parenting)
 
-За safety_rules прочитати `history/` за останні **7–14 днів** (для цього playbook — за весь доступний період). Звідси будується **частота значних змін на адсет** (питання I нижче): скільки разів за тиждень міняли бюджет/таргетинг/креативи. Якщо `history/` немає — спертися на Activity Log із MCP (2.6), а якщо й його немає — чесно зафіксувати, що частоту змін оцінити неможливо.
+За safety_rules прочитати `history/` за останні **7–14 днів** (для цього playbook — за весь доступний період). Звідси будується **частота значних змін на адсет** (питання I нижче): скільки разів за тиждень міняли бюджет/таргетинг/креативи. Якщо `history/` немає — спертися на Activity Log із Marketing API (2.6), а якщо й його немає — чесно зафіксувати, що частоту змін оцінити неможливо.
 
 ---
 
@@ -101,14 +101,14 @@ get_custom_audiences(object_id="act_XXX")                   # custom audiences +
 
 Збудувати дерево `campaign → adset → ad → creative` і **поряд із кожним вузлом виписати його налаштування** (саме вони — предмет цього аудиту). Ключові поля, які треба дістати:
 
-| Рівень | Поля-налаштування | Якщо MCP не віддає |
+| Рівень | Поля-налаштування | Якщо Marketing API не віддає |
 |---|---|---|
 | campaign | `objective`, `bid_strategy` (LOWEST_COST / COST_CAP / BID_CAP / ROAS), `daily_budget` (= CBO якщо на кампанії), `buying_type`, `special_ad_categories` | звірити в Ads Manager вручну, позначити в data-gaps |
 | adset | `optimization_goal`, `billing_event`, `daily_budget` (= ABO), `bid_strategy`/`bid_amount`, `promoted_object` (pixel/event), `targeting` (geo, age, gender, `flexible_spec`/interests, `custom_audiences`, `advantage_audience`/`targeting_automation`), `attribution_spec`, `adset_schedule` (dayparting), `targeting[publisher_platforms/facebook_positions/instagram_positions]` | те саме |
 | ad | к-сть **активних** ads/адсет, `creative_id` | — |
 | creative | `degrees_of_freedom_spec` (creative enhancements ON/OFF), `asset_feed_spec` (скільки primary text / headline / description variations), `call_to_action_type` | звірити вручну |
 
-> ⚠️ Назви полів залежать від версії Graph API / реалізації MCP. Якщо поле відсутнє — **не вигадувати** значення (guardrail §0.5): у звіт «поле `bid_strategy` не повернулось MCP — звірити в Ads Manager → Campaign → Bid strategy».
+> ⚠️ Назви полів залежать від версії Graph API / реалізації Marketing API. Якщо поле відсутнє — **не вигадувати** значення (guardrail §0.5): у звіт «поле `bid_strategy` не повернулось Marketing API — звірити в Ads Manager → Campaign → Bid strategy».
 
 ### 2.2 Insights-мінімум (тільки там, де налаштування треба підкріпити метрикою)
 
@@ -132,10 +132,10 @@ get_insights(object_id="act_XXX", time_range="last_30d", level="adset")
 
 ```
 get_insights(object_id="act_XXX", time_range="last_30d", level="adset",
-             breakdowns="user_segment_keys")   # або еквівалент audience_segments у даному MCP
+             breakdowns="user_segment_keys")   # або еквівалент audience_segments у даному Marketing API
 ```
 
-> ⚠️ Якщо breakdown недоступний у MCP — це не привід вигадувати спліт. У звіт: «розбивку new/engaged/existing зняти в Ads Manager → Breakdown → **Audience segments**; якщо там `all unknown` — **audience segments не налаштовані** (Advertising settings → визначити engaged / existing customers) ⟦[[09-retargeting/retargeting-post-andromeda]]⟧». Відсутність налаштованих audience segments — сама по собі знахідка цього аудиту.
+> ⚠️ Якщо breakdown недоступний у Marketing API — це не привід вигадувати спліт. У звіт: «розбивку new/engaged/existing зняти в Ads Manager → Breakdown → **Audience segments**; якщо там `all unknown` — **audience segments не налаштовані** (Advertising settings → визначити engaged / existing customers) ⟦[[09-retargeting/retargeting-post-andromeda]]⟧». Відсутність налаштованих audience segments — сама по собі знахідка цього аудиту.
 
 ### 2.4 Breakdown: демографія і площадки (для value rules і placements)
 
@@ -166,7 +166,7 @@ get_insights(object_id="act_XXX", time_range="last_30d", level="adset", breakdow
 
 ### 2.6 Activity Log (для аудиту частоти змін — питання I)
 
-Якщо MCP надає Activity Log — витягти `create/update/pause/resume/budget_change/targeting_change` events за період: `timestamp · actor · object_id · extra_data(old→new)`. Це джерело для метрики «значних змін на адсет за тиждень». Якщо MCP **не** надає Activity Log — спертися на `history/` (1.3). Якщо немає й її — у звіт «частоту змін оцінити неможливо: ні Activity Log (MCP), ні локальна history/».
+Якщо Marketing API надає Activity Log — витягти `create/update/pause/resume/budget_change/targeting_change` events за період: `timestamp · actor · object_id · extra_data(old→new)`. Це джерело для метрики «значних змін на адсет за тиждень». Якщо Marketing API **не** надає Activity Log — спертися на `history/` (1.3). Якщо немає й її — у звіт «частоту змін оцінити неможливо: ні Activity Log (Marketing API), ні локальна history/».
 
 ---
 
@@ -235,7 +235,7 @@ get_insights(object_id="act_XXX", time_range="last_30d", level="adset", breakdow
 - **Custom audiences не заведені взагалі** (порожній `get_custom_audiences` / не використані) → прапор: «Meta й так ретаргетить» — це **bad advice**; завести Pixel-audiences + завантажити списки клієнтів/лідів (особливо для нового акаунта) ⟦[[09-retargeting/retargeting-post-andromeda]]⟧.
 - **Audience segments = `all unknown`** (з 2.3) → engaged/existing не визначені; поставити в Advertising settings, інакше немає чесної картини new vs retargeting ⟦[[09-retargeting/retargeting-post-andromeda]]⟧.
 - **Retargeting-only адсет, але не знято `use as suggestion`** → він фактично працює як звичайний hybrid і **не** обмежує доставку лише на warm. Дія: «further limit the reach → switch setup → зняти *use as suggestion*» — **тільки** якщо retargeting-only справді потрібен (особливий оффер для warm / ascension) ⟦[[09-retargeting/retargeting-post-andromeda]]⟧.
-- ⚠️ Точний **% audience overlap** MCP-інсайти напряму не дають → «перевірити в Ads Manager (Audience Overlap tool); якщо >30% — об'єднати», а не вигадувати число.
+- ⚠️ Точний **% audience overlap** API-інсайти напряму не дають → «перевірити в Ads Manager (Audience Overlap tool); якщо >30% — об'єднати», а не вигадувати число.
 - Ліди/візитери **старші за вікно** custom audience (>90 / >180 / >365 днів) → завантажити зовнішній список ⟦[[09-retargeting/retargeting-post-andromeda]]⟧.
 
 ### G. Placements (плейсменти: Advantage+ placements чи ручні?)
@@ -265,7 +265,7 @@ get_insights(object_id="act_XXX", time_range="last_30d", level="adset", breakdow
 - `bid_strategy = BID_CAP / COST_CAP` із занадто низьким `bid_amount` на адсеті з малим обсягом → ризик «not spending» / недонавчання (Meta не знаходить конверсій під жорсткою стелею). Дія: «перевірити, чи cap реалістичний vs фактичний CPL `⟦adset_id=X · CPL · last_30d⟧`; якщо адсет не витрачає бюджет — послабити cap або перейти на LOWEST_COST» ⟦[[05-optimization/learning-phase]]⟧.
 - `lifetime_budget` без явної причини (немає фіксованого вікна промо) → рекомендувати **daily budget** (гнучкість для масштабу) ⟦[[04-budget-scaling/big-spend-scaling]]⟧.
 - ROAS-goal стратегія на бізнесі з recurring/LTV → ⚠️ Meta не бачить subsequent payments, ROAS-ціль може бути заниженою → звіряти з зовнішнім трекером ⟦[[09-retargeting/retargeting-post-andromeda]]⟧.
-- Якщо `bid_strategy` не повертається MCP → «звірити в Ads Manager → Bid strategy» (data-gap).
+- Якщо `bid_strategy` не повертається Marketing API → «звірити в Ads Manager → Bid strategy» (data-gap).
 
 ### I. Частота змін (helicopter-parenting)
 
@@ -333,7 +333,7 @@ get_insights(object_id="act_XXX", time_range="last_30d", level="adset", breakdow
 Послідовність важлива, бо зміни **рестартять learning**: спершу структурні (objective/optimization/консолідація) **однією партією**, потім дати 7 днів re-learning, потім таргетинг/value rules, потім creative enhancements. Не міняти все одночасно щодня (це і є helicopter-parenting). Якщо паралельно планується скейл — вказати спосіб (Option 1/2) з [[04-budget-scaling/big-spend-scaling]].
 
 ### 5.8 🔍 Data-gaps
-Перелік полів, яких MCP не віддав і які треба звірити вручну: напр. `bid_strategy не повернувся`, `creative enhancements (degrees_of_freedom) недоступні`, `value rules через API не читаються`, `audience segments = all unknown`, `Activity Log недоступний — частоту змін не оцінити`.
+Перелік полів, яких Marketing API не віддав і які треба звірити вручну: напр. `bid_strategy не повернувся`, `creative enhancements (degrees_of_freedom) недоступні`, `value rules через API не читаються`, `audience segments = all unknown`, `Activity Log недоступний — частоту змін не оцінити`.
 
 ### 5.9 🧐 Self-check (≥5 — обов'язково)
 Таблиця факт→джерело→як перевірити + ≥5 «хибно, якщо…» (див. SELF-CHECK нижче), наповнені реальними значеннями акаунта.
@@ -361,7 +361,7 @@ get_insights(object_id="act_XXX", time_range="last_30d", level="adset", breakdow
 - ❌ Pre-Andromeda рекомендація як актуальна: **розділити cold/warm**, **дублювати адсети** для скейлу, **вузький ручний таргетинг** замість broad, **класичне A/B схожих оголошень** замість Creative Testing tool / variations, **«один CTA на креатив»**, «**вимкнути top-funnel оголошення**, бо жере бюджет». Усе — anti-patterns ⟦[[00-philosophy/andromeda-era]] · [[01-structure/campaign-structure]] · [[12-testing/post-andromeda-testing]]⟧.
 - ❌ Прапор «фрагментація» без перевірки **валідних виключень** (локація / продукт / omnipresent / retargeting-only).
 - ❌ Рекомендація по optimization event / value rule / placement на основі метрики з вибіркою <1000 показів / <3 конверсій.
-- ❌ Вигадане значення поля, якого MCP не віддав (bid_strategy, learning_status, enhancements) — замість цього data-gap «звірити вручну».
+- ❌ Вигадане значення поля, якого Marketing API не віддав (bid_strategy, learning_status, enhancements) — замість цього data-gap «звірити вручну».
 - ❌ Факт без маркера `⟦object_id · поле=значення⟧`.
 - ❌ Beauty без substance: розписувати 11 параметрів там, де реально проблемні 3.
 
@@ -372,7 +372,7 @@ get_insights(object_id="act_XXX", time_range="last_30d", level="adset", breakdow
 > Цю секцію playbook **повторює в самому звіті** (5.9), наповнюючи реальними значеннями акаунта. Тут — каркас.
 
 **Чек-лист цілісності (перед видачею звіту):**
-- [ ] Кожне налаштування прочитане з MCP **цієї сесії** і несе `⟦object_id · поле=значення⟧`; поля, яких MCP не дав, винесені в data-gaps (а не вгадані).
+- [ ] Кожне налаштування прочитане з Marketing API **цієї сесії** і несе `⟦object_id · поле=значення⟧`; поля, яких Marketing API не дав, винесені в data-gaps (а не вгадані).
 - [ ] Жодне речення не змішує KNOWLEDGE (принцип `[[...]]`) і DATA (конфіг акаунта).
 - [ ] Кожен прапор «фрагментація» звірений із валідними виключеннями (локація / продукт / omnipresent / retargeting-only / dynamic catalog).
 - [ ] Будь-яка рекомендація, що спирається на **метрику**, має достатню вибірку (≥1000 показів / ≥3 конв. / ≥2 дні); інакше «недостатньо даних».

@@ -33,8 +33,8 @@ mcp: meta-ads (read-only для цього playbook)
 
 Прочитати й тримати в голові ввесь час:
 
-1. **Read-before-write / read-before-claim.** Жодного числа про кабінет, якого ти не прочитав із MCP **цієї сесії**. Не пам'ятати числа з минулих сесій як факт.
-2. **KNOWLEDGE ≠ DATA.** «Принцип з [[00-philosophy/andromeda-era]] каже X» (база знань) і «акаунт `act_XXX` показує Y» (MCP) — **ніколи не змішувати** й не видавати принцип за спостереження. У звіті це два різні типи речень.
+1. **Read-before-write / read-before-claim.** Жодного числа про кабінет, якого ти не прочитав із Marketing API **цієї сесії**. Не пам'ятати числа з минулих сесій як факт.
+2. **KNOWLEDGE ≠ DATA.** «Принцип з [[00-philosophy/andromeda-era]] каже X» (база знань) і «акаунт `act_XXX` показує Y» (Marketing API) — **ніколи не змішувати** й не видавати принцип за спостереження. У звіті це два різні типи речень.
 3. **Поріг значущості (safety_rules).** НЕ судити об'єкт на **<1000 показів** / **<3 конверсій** / **<2 днів** даних. Мало даних → у звіт іде «**недостатньо даних — потрібна вибірка `breakdowns=...` / довший період**», а не вигаданий висновок.
 4. **Цитуй джерело кожної цифри:** метрика + object_id + період + (за потреби) поріг правила. Приклад формату: `CPL $48 ⟦ad_id=123 · last_7d⟧ > 3× target $15 → правило ad-eater CRITICAL`.
 5. **«Не знаю» дозволено.** Нема в даних або в KB — сказати прямо + які breakdown/період додати. Не вигадувати бенчмарки галузі.
@@ -142,12 +142,12 @@ get_insights(object_id="act_XXX", time_range={"since":"YYYY-MM-DD","until":"YYYY
 За [[09-retargeting/retargeting-post-andromeda]] навіть «cold» адсет Meta частково ллє на warm (у прикладі KB ~40% бюджету). Тому аудит **обов'язково** перевіряє цей спліт:
 
 ```
-# Якщо MCP підтримує breakdown audience segments:
+# Якщо Marketing API підтримує breakdown audience segments:
 get_insights(object_id="act_XXX", time_range="last_30d", level="adset",
-             breakdowns="user_segment_keys")   # або еквівалент audience_segments у даному MCP
+             breakdowns="user_segment_keys")   # або еквівалент audience_segments у даному Marketing API
 ```
 
-> ⚠️ Назва breakdown залежить від реалізації MCP. Якщо такого breakdown **немає в інструменті** — це не привід вигадувати спліт. У звіт: «розбивку new/engaged/existing треба знімати в Ads Manager → Breakdown → **Audience segments**; якщо там `all unknown` — не налаштовані audience segments (Advertising settings → визначити engaged / existing customers) ⟦[[09-retargeting/retargeting-post-andromeda]]⟧». Це сама по собі знахідка аудиту.
+> ⚠️ Назва breakdown залежить від реалізації Marketing API. Якщо такого breakdown **немає в інструменті** — це не привід вигадувати спліт. У звіт: «розбивку new/engaged/existing треба знімати в Ads Manager → Breakdown → **Audience segments**; якщо там `all unknown` — не налаштовані audience segments (Advertising settings → визначити engaged / existing customers) ⟦[[09-retargeting/retargeting-post-andromeda]]⟧». Це сама по собі знахідка аудиту.
 
 ### 2.5 Breakdown: демографія і площадки (для якості трафіку і value rules)
 
@@ -179,7 +179,7 @@ get_insights(object_id="act_XXX", time_range="last_30d", level="adset", breakdow
 
 ### 2.7 Activity Log (для кута «чому погіршення» — питання E)
 
-Якщо MCP надає Activity Log — витягти всі `pause/resume/create/update/budget_change` events за аналізований період: `timestamp · actor · object_id · extra_data (old→new)`. Якщо MCP **не** надає Activity Log — кут «чому погіршення» спирається на `history/` (1.3) + на по-денний тренд (2.3). У звіт чесно: «Activity Log недоступний через API — кореляція дій будується з локальної history/».
+Якщо Marketing API надає Activity Log — витягти всі `pause/resume/create/update/budget_change` events за аналізований період: `timestamp · actor · object_id · extra_data (old→new)`. Якщо Marketing API **не** надає Activity Log — кут «чому погіршення» спирається на `history/` (1.3) + на по-денний тренд (2.3). У звіт чесно: «Activity Log недоступний через API — кореляція дій будується з локальної history/».
 
 ### 2.8 Похідні метрики (рахуєш ти, фіксуєш формули)
 
@@ -250,7 +250,7 @@ Volume_Factor — це і є вшитий **поріг значущості** (�
 **Поріг / дія:**
 - За post-Andromeda справжня проблема — **auction overlap** (не «bidding up проти себе»): розкидані по адсетах покази заважають Meta спланувати частоту на юзера ⟦[[01-structure/campaign-structure]] · [[04-budget-scaling/big-spend-scaling]]⟧.
 - Дві кампанії «нібито cold і warm» на тих самих людей з тим самим оффером → **консолідувати в один hybrid-адсет** ⟦[[09-retargeting/retargeting-post-andromeda]]⟧. Вказати конкретні `campaign_id`.
-- ⚠️ Точний % overlap MCP-інсайти напряму не дають → «перевірити в Ads Manager (Audience overlap tool); якщо >30% — об'єднати», а не вигадувати число.
+- ⚠️ Точний % overlap API-інсайти напряму не дають → «перевірити в Ads Manager (Audience overlap tool); якщо >30% — об'єднати», а не вигадувати число.
 
 ### D. Learning phase / Learning Limited audit
 
@@ -299,7 +299,7 @@ get_insights(object_id="act_XXX", time_range="last_30d", level="adset",
              breakdowns="hourly_stats_aggregated_by_advertiser_time_zone")
 ```
 **Поріг / дія:** якщо є виражені дешеві/дорогі години → розглянути dayparting.
-> ⚠️ Якщо breakdown недоступний у MCP або обсяг малий — «потрібна вибірка `breakdowns=hourly_stats_...` + `time_increment=1`», не вигадувати «вечір дорожчий».
+> ⚠️ Якщо breakdown недоступний у Marketing API або обсяг малий — «потрібна вибірка `breakdowns=hourly_stats_...` + `time_increment=1`», не вигадувати «вечір дорожчий».
 > ⚠️ Обережно post-Andromeda: Meta сама планує **ad impression delivery plan** (коли показати юзеру) ⟦[[05-optimization/learning-phase]]⟧ — жорсткий dayparting може заважати цьому плану. Радити обережно, як гіпотезу до тесту.
 
 ---
@@ -373,7 +373,7 @@ get_insights(object_id="act_XXX", time_range="last_30d", level="adset",
 - ❌ Прогноз без арифметики («підніме ROAS у 3 рази»).
 - ❌ Pre-Andromeda тактика як актуальна: **дублювання адсетів** для скейлу, **розділення cold/warm**, **класичне A/B схожих оголошень**, «вимкнути top-funnel оголошення, бо жере бюджет». Усе це — anti-patterns ⟦[[01-structure/campaign-structure]] · [[04-budget-scaling/big-spend-scaling]] · [[12-testing/post-andromeda-testing]]⟧.
 - ❌ Висновок на <1000 показів / <3 конверсій (поріг значущості).
-- ❌ Вигадані бенчмарки («CPM у вашій ніші має бути $5») — тільки цифри з MCP цієї сесії або позначені як принцип з KB.
+- ❌ Вигадані бенчмарки («CPM у вашій ніші має бути $5») — тільки цифри з Marketing API цієї сесії або позначені як принцип з KB.
 - ❌ Числа без `⟦метрика · object_id · період⟧`.
 - ❌ Beauty без substance: 50 секцій там, де 5 інсайтів.
 
@@ -384,7 +384,7 @@ get_insights(object_id="act_XXX", time_range="last_30d", level="adset",
 > Цю секцію аудит **повторює в самому звіті** (5.10), наповнюючи реальними цифрами акаунта. Тут — каркас і питання, на які треба відповісти чесно.
 
 **Чек-лист цілісності (перед видачею звіту):**
-- [ ] Кожне число про акаунт прочитане з MCP **цієї сесії** і несе `⟦метрика · object_id · період⟧`.
+- [ ] Кожне число про акаунт прочитане з Marketing API **цієї сесії** і несе `⟦метрика · object_id · період⟧`.
 - [ ] Жодне речення не змішує KNOWLEDGE (принцип з [[...]]) і DATA (метрика акаунта).
 - [ ] Жоден висновок не зроблено на <1000 показів / <3 конверсій / <2 днів — інакше там стоїть «недостатньо даних, потрібна вибірка …».
 - [ ] ≥3 дії дієві: кожна = `object_id` + метрика + поріг + конкретна дія (не «покращити креативи»).
