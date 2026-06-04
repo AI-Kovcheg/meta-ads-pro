@@ -79,7 +79,7 @@ get_insights(object_id=ad_id, level="ad", time_range="last_30d",
 get_insights(object_id=ad_id, level="ad", time_range="last_30d", breakdowns="age")  # + окремо gender
 ```
 
-> ⚠️ **Назви полів — звірити з реальною відповіддю MCP.** Точний набір video-полів (`video_play_actions`, `video_thruplay_watched_actions`, `video_pXX_watched_actions`, `video_avg_time_watched_actions`) залежить від версії Marketing API і того, що повертає конкретний `meta-ads` MCP. Якщо інструмент не віддає якесь поле — не вигадувати число, а зафіксувати в data-gaps: «hold rate не порахований, бо немає `video_p50_watched_actions` у відповіді — потрібен інший fields-запит або UI-вигляд». Не плутати знання (як рахується hook rate) з даними (що реально повернулось).
+> ⚠️ **Назви полів — звірити з реальною відповіддю MCP.** Точний набір video-полів (`video_play_actions`, `video_thruplay_watched_actions`, `video_pXX_watched_actions`, `video_avg_time_watched_actions`) залежить від версії Marketing API і того, що повертає конкретний Meta Marketing API. Якщо інструмент не віддає якесь поле — не вигадувати число, а зафіксувати в data-gaps: «hold rate не порахований, бо немає `video_p50_watched_actions` у відповіді — потрібен інший fields-запит або UI-вигляд». Не плутати знання (як рахується hook rate) з даними (що реально повернулось).
 
 ### 1.3 Похідні video-метрики (формули — рахувати лише коли є поля)
 

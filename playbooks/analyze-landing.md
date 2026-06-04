@@ -6,7 +6,7 @@ era: post-andromeda
 last_reviewed: 2026-06-03
 mode: read-only            # аналіз; жодних змін у кабінеті без явного підтвердження
 inputs:
-  - meta-ads MCP (get_insights з actions[], get_ads, get_ad_creatives, breakdowns)
+  - Meta Marketing API (get_insights з actions[], get_ads, get_ad_creatives, breakdowns)
   - Playwright/браузер (скрін + DOM + network) по URL лендингу
   - бриф: target_CPL / target_ROAS / target_CR / valid_lead (з конфіга воронки)
 related_knowledge:
@@ -67,7 +67,7 @@ STEP 8  Self-check          → §6: кожна цифра має джерело
 
 ## 2. ЗБІР ДАНИХ (read-only)
 
-### 2.1 Метрики кабінету (meta-ads MCP)
+### 2.1 Метрики кабінету (Meta Marketing API)
 
 Тягнемо на рівні **ad** і **adset** за 7д та 30д (≥ поріг значущості):
 

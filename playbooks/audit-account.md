@@ -77,7 +77,7 @@ mcp: meta-ads (read-only для цього playbook)
 
 ---
 
-## 2. Збір даних через MCP (read-only)
+## 2. Збір даних через API (read-only)
 
 > Усі виклики — read-only інструменти `meta-ads`. Незалежні виклики запускати **паралельно** (в одному блоці). Плейсхолдер акаунта — `act_XXX`.
 
@@ -179,7 +179,7 @@ get_insights(object_id="act_XXX", time_range="last_30d", level="adset", breakdow
 
 ### 2.7 Activity Log (для кута «чому погіршення» — питання E)
 
-Якщо MCP надає Activity Log — витягти всі `pause/resume/create/update/budget_change` events за аналізований період: `timestamp · actor · object_id · extra_data (old→new)`. Якщо MCP **не** надає Activity Log — кут «чому погіршення» спирається на `history/` (1.3) + на по-денний тренд (2.3). У звіт чесно: «Activity Log недоступний через MCP — кореляція дій будується з локальної history/».
+Якщо MCP надає Activity Log — витягти всі `pause/resume/create/update/budget_change` events за аналізований період: `timestamp · actor · object_id · extra_data (old→new)`. Якщо MCP **не** надає Activity Log — кут «чому погіршення» спирається на `history/` (1.3) + на по-денний тренд (2.3). У звіт чесно: «Activity Log недоступний через API — кореляція дій будується з локальної history/».
 
 ### 2.8 Похідні метрики (рахуєш ти, фіксуєш формули)
 
@@ -347,7 +347,7 @@ get_insights(object_id="act_XXX", time_range="last_30d", level="adset",
 - **Projection з розрахунком:** «якщо CTR=x, CPC=y, CPL=z (медіана топ-кейсів) → бюджет `scale_goal`/день дасть ≈ N результатів @ $z».
 
 ### 5.9 🔍 Data-gaps (чого бракує для наступного аудиту)
-Перелік breakdown/метрик/періодів, яких бракувало: напр. `breakdowns=publisher_platform не знято`, `audience segments = all unknown`, `немає файлу продажів для revenue-аналізу`, `Activity Log недоступний через MCP`.
+Перелік breakdown/метрик/періодів, яких бракувало: напр. `breakdowns=publisher_platform не знято`, `audience segments = all unknown`, `немає файлу продажів для revenue-аналізу`, `Activity Log недоступний через API`.
 
 ### 5.10 🧐 Self-check (≥5 пунктів — обов'язково)
 Таблиця ключових фактів + джерел + «як перевірити/фальсифікувати» (див. секцію SELF-CHECK нижче).

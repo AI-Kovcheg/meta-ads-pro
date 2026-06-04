@@ -83,7 +83,7 @@ mcp: meta-ads (read-only для цього playbook)
 
 ---
 
-## 2. Збір налаштувань через MCP (read-only)
+## 2. Збір налаштувань через API (read-only)
 
 > Усі виклики — read-only інструменти `meta-ads`. Незалежні виклики — **паралельно** (один блок). Плейсхолдер акаунта — `act_XXX`.
 
@@ -224,7 +224,7 @@ get_insights(object_id="act_XXX", time_range="last_30d", level="adset", breakdow
 - Broad стоїть, **value rules відсутні**, але в брифі/CRM є чітка LTV-різниця по демографії (з 2.4 + `ltv_by_segment`) → дія: «додати value rule на `adset_id=X` з **розрахованим** % (напр. women +80%, бо LTV ≈ ×2.4), а не довільним ⟦[[03-targeting/value-rules]]⟧». До 10 правил на набір; критерії: age/gender/location/conversion location/device/OS/placement.
 - ❌ Вмикати value rules **без** реальних цифр (бід «зі стелі») → прапор: спершу звести CRM+ad account+трекер (≈90 хв) ⟦[[03-targeting/value-rules]]⟧.
 - ⚠️ Value rules можуть підняти **загальний CPA** (Meta прямо попереджає) — ок, лише якщо LTV-виграш більший. Подати як свідомий трейд-оф, не як «безкоштовне покращення».
-- Якщо `advantage_audience`/value rules не читаються через MCP → «звірити в Ads Manager; через API ці поля не повернулись» (data-gap).
+- Якщо `advantage_audience`/value rules не читаються через API → «звірити в Ads Manager; через API ці поля не повернулись» (data-gap).
 
 ### F. Exclusions / overlap (auction overlap, custom audiences, suggestions)
 
