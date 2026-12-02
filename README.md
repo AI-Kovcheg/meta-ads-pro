@@ -49,7 +49,7 @@
 
 ## Установка
 ```bash
-git clone https://github.com/myroslavnahirniak/meta-ads-pro ~/.claude/skills/meta-ads-pro
+git clone https://github.com/AI-Kovcheg/meta-ads-pro ~/.claude/skills/meta-ads-pro
 ```
 Нужен **Claude Code**. Скилл срабатывает автоматически на вопросы про Meta / Facebook / Instagram рекламу. Для работы с живыми данными нужен доступ к [Meta Marketing API](https://developers.facebook.com/documentation/ads-commerce/marketing-api). Без подключённых данных работает как консультант по методологии.
 
